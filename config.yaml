@@ -1,0 +1,21 @@
+model_list:
+  # Local model served by Lemonade Server on the host (OpenAI-compatible at :9000/api/v1)
+  # LEMONADE_MODEL must be the provider-prefixed id Lemonade reports, e.g.
+  #   openai/Llama-3.2-1B-Instruct-Hybrid  (check http://localhost:9000/api/v1/models)
+  - model_name: local
+    litellm_params:
+      model: os.environ/LEMONADE_MODEL
+      api_base: os.environ/LEMONADE_API_BASE
+      api_key: os.environ/LEMONADE_API_KEY
+
+  # Anything hosted on OpenRouter - prefix the upstream model id with "openrouter/"
+  - model_name: openrouter-auto
+    litellm_params:
+      model: openrouter/openai/gpt-4o-mini
+      api_key: os.environ/OPENROUTER_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+litellm_settings:
+  drop_params: true
