@@ -1,10 +1,25 @@
 # acloudsecninja-litellm-deployment-docker
-Used to Deploy a Secure LiteLLM Deployment locally via Docker
+
+Deploys a LiteLLM proxy locally via Docker that unifies two model backends behind
+a single OpenAI-compatible API:
+
+- **Lemonade Server** — local models running on the host machine
+  (`http://localhost:9000/api/v1`, OpenAI-compatible)
+- **OpenRouter** — cloud-hosted models via https://openrouter.ai
+
+Clients talk only to LiteLLM (`http://localhost:4000`). Both backends are called
+the same way — same endpoint, same bearer token, same request body — LiteLLM
+routes to Lemonade or OpenRouter based on the `model` name in the request.
+
+```
+client ──> LiteLLM :4000 ──┬──> Lemonade :9000 (local models)
+                           └──> OpenRouter (cloud models)
+```
 
 ## Setup
 
 ```bash
-cp .env.example .env   # fill in OPENROUTER_API_KEY, LITELLM_MASTER_KEY, TT_API_BASE
+cp .env.example .env   # fill in OPENROUTER_API_KEY, LITELLM_MASTER_KEY
 docker compose up -d
 ```
 
@@ -18,14 +33,24 @@ The proxy listens on `http://localhost:4000` (OpenAI-compatible). Call it with
 | `local` | Lemonade Server on the host (`LEMONADE_API_BASE`, default `:9000/api/v1`) |
 | `openrouter-auto` | `openai/gpt-4o-mini` via OpenRouter |
 
-Add more entries to `model_list` in `config.yaml`. Any OpenRouter model works via
-`model: openrouter/<provider>/<model>`.
+- `LEMONADE_MODEL` must match the model id Lemonade reports at
+  `http://localhost:9000/api/v1/models`, prefixed with `openai/`
+  (e.g. `openai/Llama-3.2-1B-Instruct-Hybrid`).
+- Add more entries to `model_list` in `config.yaml`. Any OpenRouter model works
+  via `model: openrouter/<provider>/<model>`.
 
 ## Test
 
 ```bash
+# local model via Lemonade
 curl http://localhost:4000/v1/chat/completions \
-  -H "Authorization: Bearer sk-litellm-change-me" \
+  -H "Authorization: Bearer <LITELLM_MASTER_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "local", "messages": [{"role": "user", "content": "hi"}]}'
+
+# cloud model via OpenRouter (identical request, different model name)
+curl http://localhost:4000/v1/chat/completions \
+  -H "Authorization: Bearer <LITELLM_MASTER_KEY>" \
   -H "Content-Type: application/json" \
   -d '{"model": "openrouter-auto", "messages": [{"role": "user", "content": "hi"}]}'
 ```
