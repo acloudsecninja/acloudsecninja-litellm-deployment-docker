@@ -2,9 +2,21 @@ model_list:
   # Local model served by Lemonade Server on the host (OpenAI-compatible at :13305/api/v1)
   # LEMONADE_MODEL must be the provider-prefixed id of the loaded model, e.g.
   #   openai/Bonsai-8B-gguf  (check http://localhost:13305/api/v1/models)
-  - model_name: local
+  - model_name: lemonade
     litellm_params:
       model: os.environ/LEMONADE_MODEL
+      api_base: os.environ/LEMONADE_API_BASE
+      api_key: os.environ/LEMONADE_API_KEY
+
+  - model_name: lemonade-qwythos-9b
+    litellm_params:
+      model: openai/Qwythos-9B-Claude-Mythos-5-1M-GGUF-Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M
+      api_base: os.environ/LEMONADE_API_BASE
+      api_key: os.environ/LEMONADE_API_KEY
+
+  - model_name: lemonade-sentie-3b
+    litellm_params:
+      model: openai/Sentie1.0-3B-Claude-Fable-5-GPT5.2-Sol-Kimi-K3-GLM-5.2-GGUF-Q4_K_M
       api_base: os.environ/LEMONADE_API_BASE
       api_key: os.environ/LEMONADE_API_KEY
 

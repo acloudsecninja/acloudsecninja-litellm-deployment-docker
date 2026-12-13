@@ -39,8 +39,15 @@ LiteLLM runs its Prisma migrations automatically on startup.
 
 | Alias | Backend |
 |---|---|
-| `local` | Lemonade Server on the host (`LEMONADE_API_BASE`, default `:13305/api/v1`) |
+| `lemonade` | Lemonade — loaded model (`LEMONADE_MODEL`, default `openai/Bonsai-8B-gguf`) |
+| `lemonade-qwythos-9b` | Lemonade — Qwythos-9B GGUF (1M ctx) |
+| `lemonade-sentie-3b` | Lemonade — Sentie1.0-3B GGUF (262K ctx) |
 | `openrouter-auto` | `openrouter/free` — OpenRouter's free-model auto-router (no credits needed) |
+
+Lemonade runs on the host at `:13305/api/v1` (note: `:9000` is the WebSocket
+port). It serves one loaded model at a time — calling a `lemonade-*` model that
+isn't loaded may require loading it first via the app or
+`curl -X POST http://localhost:13305/api/v1/load -d '{"model_name":"<id>"}'`.
 
 - `LEMONADE_MODEL` must match the id of the model loaded in Lemonade — check
   `http://localhost:13305/api/v1/models`, prefix with `openai/`
@@ -56,7 +63,7 @@ LiteLLM runs its Prisma migrations automatically on startup.
 curl http://localhost:4000/v1/chat/completions \
   -H "Authorization: Bearer <LITELLM_MASTER_KEY>" \
   -H "Content-Type: application/json" \
-  -d '{"model": "local", "messages": [{"role": "user", "content": "hi"}]}'
+  -d '{"model": "lemonade", "messages": [{"role": "user", "content": "hi"}]}'
 
 # cloud model via OpenRouter (identical request, different model name)
 curl http://localhost:4000/v1/chat/completions \
