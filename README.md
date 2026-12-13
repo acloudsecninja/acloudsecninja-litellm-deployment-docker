@@ -31,7 +31,7 @@ The proxy listens on `http://localhost:4000` (OpenAI-compatible). Call it with
 | Alias | Backend |
 |---|---|
 | `local` | Lemonade Server on the host (`LEMONADE_API_BASE`, default `:9000/api/v1`) |
-| `openrouter-auto` | `openai/gpt-4o-mini` via OpenRouter |
+| `openrouter-auto` | `openrouter/free` — OpenRouter's free-model auto-router (no credits needed) |
 
 - `LEMONADE_MODEL` must match the model id Lemonade reports at
   `http://localhost:9000/api/v1/models`, prefixed with `openai/`

@@ -11,7 +11,7 @@ model_list:
   # Anything hosted on OpenRouter - prefix the upstream model id with "openrouter/"
   - model_name: openrouter-auto
     litellm_params:
-      model: openrouter/openai/gpt-4o-mini
+      model: openrouter/openrouter/free
       api_key: os.environ/OPENROUTER_API_KEY
 
 general_settings:
