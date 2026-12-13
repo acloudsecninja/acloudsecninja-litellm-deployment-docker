@@ -29,9 +29,11 @@ The proxy listens on `http://localhost:4000` (OpenAI-compatible). Call it with
 
 Admin UI: `http://localhost:4000/ui` — log in with username `admin` and
 password = `LITELLM_MASTER_KEY` (or set `UI_USERNAME`/`UI_PASSWORD` in `.env`).
-Note: without `DATABASE_URL` the UI shows "Not connected to DB" — chat
-completions work fine; a Postgres DB is only needed for virtual keys, spend
-tracking, and logs.
+
+The stack includes a Postgres service (`db`) so the UI gets virtual keys,
+spend tracking, and request logs. Set `POSTGRES_PASSWORD` in `.env` and keep
+`DATABASE_URL` in sync (`postgresql://litellm:<password>@db:5432/litellm`).
+LiteLLM runs its Prisma migrations automatically on startup.
 
 ## Models
 
