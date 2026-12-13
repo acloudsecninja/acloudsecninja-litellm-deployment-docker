@@ -13,7 +13,7 @@ the same way — same endpoint, same bearer token, same request body — LiteLLM
 routes to Lemonade or OpenRouter based on the `model` name in the request.
 
 ```
-client ──> LiteLLM :4000 ──┬──> Lemonade :9000 (local models)
+client ──> LiteLLM :4000 ──┬──> Lemonade :13305 (local models)
                            └──> OpenRouter (cloud models)
 ```
 
@@ -26,6 +26,12 @@ docker compose up -d
 
 The proxy listens on `http://localhost:4000` (OpenAI-compatible). Call it with
 `Authorization: Bearer <LITELLM_MASTER_KEY>`.
+
+Admin UI: `http://localhost:4000/ui` — log in with username `admin` and
+password = `LITELLM_MASTER_KEY` (or set `UI_USERNAME`/`UI_PASSWORD` in `.env`).
+Note: without `DATABASE_URL` the UI shows "Not connected to DB" — chat
+completions work fine; a Postgres DB is only needed for virtual keys, spend
+tracking, and logs.
 
 ## Models
 
