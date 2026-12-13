@@ -4,7 +4,8 @@ Deploys a LiteLLM proxy locally via Docker that unifies two model backends behin
 a single OpenAI-compatible API:
 
 - **Lemonade Server** — local models running on the host machine
-  (`http://localhost:9000/api/v1`, OpenAI-compatible)
+  (`http://localhost:13305/api/v1`, OpenAI-compatible — note: 9000 is the
+  WebSocket port, not the API)
 - **OpenRouter** — cloud-hosted models via https://openrouter.ai
 
 Clients talk only to LiteLLM (`http://localhost:4000`). Both backends are called
@@ -30,12 +31,13 @@ The proxy listens on `http://localhost:4000` (OpenAI-compatible). Call it with
 
 | Alias | Backend |
 |---|---|
-| `local` | Lemonade Server on the host (`LEMONADE_API_BASE`, default `:9000/api/v1`) |
+| `local` | Lemonade Server on the host (`LEMONADE_API_BASE`, default `:13305/api/v1`) |
 | `openrouter-auto` | `openrouter/free` — OpenRouter's free-model auto-router (no credits needed) |
 
-- `LEMONADE_MODEL` must match the model id Lemonade reports at
-  `http://localhost:9000/api/v1/models`, prefixed with `openai/`
-  (e.g. `openai/Llama-3.2-1B-Instruct-Hybrid`).
+- `LEMONADE_MODEL` must match the id of the model loaded in Lemonade — check
+  `http://localhost:13305/api/v1/models`, prefix with `openai/`
+  (e.g. `openai/Bonsai-8B-gguf`). Load one via the lemonade-app UI or
+  `curl -X POST http://localhost:13305/api/v1/load -d '{"model_name":"<id>"}'`.
 - Add more entries to `model_list` in `config.yaml`. Any OpenRouter model works
   via `model: openrouter/<provider>/<model>`.
 

@@ -1,7 +1,7 @@
 model_list:
-  # Local model served by Lemonade Server on the host (OpenAI-compatible at :9000/api/v1)
-  # LEMONADE_MODEL must be the provider-prefixed id Lemonade reports, e.g.
-  #   openai/Llama-3.2-1B-Instruct-Hybrid  (check http://localhost:9000/api/v1/models)
+  # Local model served by Lemonade Server on the host (OpenAI-compatible at :13305/api/v1)
+  # LEMONADE_MODEL must be the provider-prefixed id of the loaded model, e.g.
+  #   openai/Bonsai-8B-gguf  (check http://localhost:13305/api/v1/models)
   - model_name: local
     litellm_params:
       model: os.environ/LEMONADE_MODEL
