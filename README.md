@@ -39,20 +39,17 @@ LiteLLM runs its Prisma migrations automatically on startup.
 
 | Alias | Backend |
 |---|---|
-| `lemonade` | Lemonade — loaded model (`LEMONADE_MODEL`, default `openai/Bonsai-8B-gguf`) |
-| `lemonade-qwythos-9b` | Lemonade — Qwythos-9B GGUF (1M ctx) |
-| `lemonade-sentie-3b` | Lemonade — Sentie1.0-3B GGUF (262K ctx) |
+| `lemonade-bonsai-8b` | `Bonsai-8B-gguf` (prism-ml checkpoint, 64K ctx) |
+| `lemonade-qwythos-9b` | `Qwythos-9B-Claude-Mythos-5-1M-GGUF-...-MTP-Q4_K_M` (1M ctx, vision) |
+| `lemonade-sentie-3b` | `Sentie1.0-3B-...-GGUF-Q4_K_M` (262K ctx) |
 | `openrouter-auto` | `openrouter/free` — OpenRouter's free-model auto-router (no credits needed) |
 
 Lemonade runs on the host at `:13305/api/v1` (note: `:9000` is the WebSocket
 port). It serves one loaded model at a time — calling a `lemonade-*` model that
 isn't loaded may require loading it first via the app or
 `curl -X POST http://localhost:13305/api/v1/load -d '{"model_name":"<id>"}'`.
-
-- `LEMONADE_MODEL` must match the id of the model loaded in Lemonade — check
-  `http://localhost:13305/api/v1/models`, prefix with `openai/`
-  (e.g. `openai/Bonsai-8B-gguf`). Load one via the lemonade-app UI or
-  `curl -X POST http://localhost:13305/api/v1/load -d '{"model_name":"<id>"}'`.
+Check `http://localhost:13305/api/v1/models` for available ids; add new ones in
+`config.yaml` with the `openai/` prefix.
 - Add more entries to `model_list` in `config.yaml`. Any OpenRouter model works
   via `model: openrouter/<provider>/<model>`.
 
@@ -63,7 +60,7 @@ isn't loaded may require loading it first via the app or
 curl http://localhost:4000/v1/chat/completions \
   -H "Authorization: Bearer <LITELLM_MASTER_KEY>" \
   -H "Content-Type: application/json" \
-  -d '{"model": "lemonade", "messages": [{"role": "user", "content": "hi"}]}'
+  -d '{"model": "lemonade-bonsai-8b", "messages": [{"role": "user", "content": "hi"}]}'
 
 # cloud model via OpenRouter (identical request, different model name)
 curl http://localhost:4000/v1/chat/completions \
